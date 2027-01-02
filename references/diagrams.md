@@ -16,6 +16,8 @@
 
 `diagram-design-system`을 따르고 공식 변환기로 `.svg`와 `.excalidraw`를 생성한다. SVG를 손으로 고치지 않는다.
 
+**세부 흐름 도식 템플릿.** 현재 보고서의 작은 흐름은 정보 수집 → 가설 추출 → 우선순위 정리 → 가설 시도와 성공·실패 판정 → 성공 시 정보 수집으로 복귀하는 구조로 표현한다. 템플릿 도식은 [report-detail-flow.svg](../docs/images/report-detail-flow.svg), 입력은 `docs/diagrams/report-detail-flow.mmd`와 `report-detail-flow.config.json`에 둔다. 실제 보고서에서는 `history[]`의 `hypotheses`, `selected_hypothesis`, `hypothesis_result`, `next_hypothesis`, `experiment`, `result`를 기준으로 가설과 분기 결과를 바꾼다.
+
 - 관계도는 `topology`를 우선한다. 전체 자산도는 `free` 모드에서 `layers`와 같은 머신 서비스 `groups`를 쓰고 표현은 상황에 맞게 고른다. 판단 근거는 `flow`로 그리며, 관측 기록에서 추론과 대표 답으로 이어지는 경로와 기각·보류 대안을 한 도식에 둔다. 판단 하나당 도식 하나이며, 대안 상태는 노드 라벨에 적는다.
 - `layers.presentation.kind: "badges"`는 `layers.order`의 1, 2, 3 번호를 해당 자산 사각형의 좌측 상단에 붙인다. 좌측 상단이 이미 붙은 배지·다른 요소와 겹치면 가장 가까운 다른 모서리나 바깥쪽에 둔다. 단계 설명은 도식 옆이나 아래의 번호순 목록으로 두고 지시선을 연결하지 않는다. 순서 화살표도 쓰지 않는다. `cards`는 카드와 지시선을 쓰며 `layout: "chronological"` 같은 카드 전용 설정은 `presentation` 안에만 둔다.
 - 주 경로 밖 노드가 없는 `flow`에는 `분기 · 대안` 레인을 그리지 않는다.

@@ -1,0 +1,26 @@
+flowchart LR
+INFO["1. 정보 수집"]
+H1["가설 A"]
+H2["가설 B"]
+H3["가설 C"]
+H4["가설 D"]
+R1["1순위 · 가설 C"]
+R2["2순위 · 가설 A"]
+R3["3순위 · 가설 D"]
+R4["4순위 · 가설 B"]
+T1["4. 1순위 가설 시도"]
+T2["5. 2순위 가설 시도"]
+D1{"성공?"}
+D2{"성공?"}
+SUCCESS["성공 시 복귀"]
+NEXT["다음 우선 가설"]
+INFO --> hyps
+hyps --> priority
+priority --> T1
+T1 --> D1
+D1 -->|실패| T2
+D1 -->|성공| SUCCESS
+T2 --> D2
+D2 -->|성공| SUCCESS
+D2 -->|실패| NEXT
+SUCCESS -->|정보 수집으로 루프| INFO
