@@ -1,12 +1,15 @@
-flowchart TB
+flowchart LR
+A["분석 데이터"]
 R["보고서 원고"]
 S["도식 명세"]
 D["DDS 변환기"]
 V["도식 파일"]
 B["보고서 빌드"]
 O["PDF"]
+A --> R
 R -->|내용| B
-B --> O
+R --> S
 S --> D
 D --> V
 V -->|figure 참조| B
+B --> O
